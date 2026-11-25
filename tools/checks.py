@@ -12,7 +12,7 @@ Checks (each one exists because a review or audit had to fix the same problem by
   4. letters   spoken practice-question answers bunched on one letter (and right choices that are the longest)
   5. hedges    unhedged claims about what the exam will do ("the exam loves ...")
   6. facts     course-specific forbidden wording from course_lint.tsv (stale pass marks, old names, retired facts)
-  7. keys      quiz JSON and quiz key agree on the number of questions; each question has exactly one right answer
+  7. keys      quiz JSON and quiz key agree on the number of questions; each question has exactly one right answer (multiple-response items: 2+ right of 5+)
 """
 import sys, os, re, json, glob, difflib
 
@@ -72,12 +72,14 @@ def check_quiz(s, quiz, script, labtext, others):
             sc = sim(stem, o)
             if sc >= 0.75: warn(s, f"overlap: Q{i} close to {name} ({sc:.2f}): {stem[:90]}")
         right = [a for a in q['answers'] if a[1]]
-        if len(right) != 1: fail(s, f"keys: Q{i} has {len(right)} right answers")
-        if right:
+        if q.get('multi'):
+            if len(right) < 2 or len(q['answers']) < 5: fail(s, f"keys: Q{i} is multiple response but has {len(right)} right of {len(q['answers'])} choices (need 2+ of 5+)")
+        elif len(right) != 1: fail(s, f"keys: Q{i} has {len(right)} right answers")
+        if right and not q.get('multi'):
             k = len(right[0][0]); d = [len(a[0]) for a in q['answers'] if not a[1]]
             if d and k > max(d) and k >= 1.6 * max(d):
                 warn(s, f"answers: Q{i} key is much the longest choice ({k} vs {max(d)} characters)")
-    longest = sum(1 for q in quiz if [a for a in q['answers'] if a[1]] and
+    longest = sum(1 for q in quiz if not q.get('multi') and [a for a in q['answers'] if a[1]] and
                   len([a for a in q['answers'] if a[1]][0][0]) > max([len(a[0]) for a in q['answers'] if not a[1]] or [0]))
     if quiz and longest / len(quiz) > 0.5:
         warn(s, f"answers: key is the longest choice in {longest} of {len(quiz)} questions (aim for a third or fewer)")

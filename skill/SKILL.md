@@ -69,6 +69,7 @@ Lecture minutes = spoken words / 130 + 1 per practice question. Run sheet ends 2
 - The right answer is not the longest choice in more than about a third of items, and never by a wide margin; put detail in the feedback, not the key.
 - A nightly quiz never reuses that night's practice question or lab item: new scenario, new numbers, new choices. The same skill in a new form is fine (subnetting with new numbers).
 - Exactly one defensible right answer. Before sending, an agent that hasn't seen the key answers every new item; any disagreement means a rewrite.
+- Multiple-response items (exams that use "choose two", such as AWS): set `"multi": true` in the quiz JSON with 5+ choices and 2+ right; `gift.py` gives each right choice an equal share and each wrong one -100%, so only the exact set scores full marks. Spread their keys across positions too.
 - Quiz: 10 MCQ GIFT (12 where coverage added items); first wrong answer is the planted trap, feedback starts "Trap."; from Session 4 on add 2 random from the Session 3 category. 3 reflection prompts. Practice bank 25/session tagged by domain and objective.
 
 ## Slides
