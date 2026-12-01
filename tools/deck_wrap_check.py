@@ -1,7 +1,7 @@
 """Find words split across two lines on rendered slides (e.g. "Configurati / on").
 python3 tools/deck_wrap_check.py out/Presentation/X_S08_SlideDeck.pptx [more.pptx ...]
 Renders each deck to PDF with LibreOffice, then flags any line break inside a word the deck's own text has whole.
-Hyphen breaks (cost- / effective) are normal wrapping and are not flagged. Exit 1 on any FAIL.
+Breaks after a hyphen or slash (cost- / effective) and after short words (a / way, 1 / 3) are normal wrapping and are not flagged. Exit 1 on any FAIL.
 build_pptx.py's fit() shrinks long words to their box, so this should stay clean; run it after changing the layouts."""
 import re, subprocess, sys, tempfile, os
 from xml.etree import ElementTree as ET
@@ -26,7 +26,7 @@ def check(pptx, tmp):
         for blk in page.iter('block'):
             lines = [[clean(w.text) for w in l.iter('word')] for l in blk.iter('line')]
             for a, b in zip(lines, lines[1:]):
-                if a and b and a[-1] and b[0] and not a[-1].endswith('-') and (a[-1] + b[0]) in toks \
+                if a and b and len(a[-1]) > 3 and b[0] and not a[-1].endswith(('-', '/')) and (a[-1] + b[0]) in toks \
                         and not (a[-1] in toks and b[0] in toks and min(len(a[-1]), len(b[0])) > 3):
                     out.append(f'FAIL {os.path.basename(pptx)} slide {n}: "{a[-1]} / {b[0]}"')
     return out
