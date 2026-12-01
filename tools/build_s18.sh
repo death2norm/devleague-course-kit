@@ -28,3 +28,4 @@ cp -r tools pkg$n/_build/; rm -rf pkg$n/_build/tools/__pycache__; cp src/*_S$n* 
 (cd pkg$n && zip -qr ../${P}_S${n}_Package.zip .)
 echo "S$n: $(pdfinfo out/Student/${P}_S${n}_StudentHandout.pdf | grep Pages) (style ${HS})"
 python3 tools/pdf_check.py out/Student/${P}_S${n}_StudentHandout.pdf --pages 2 || exit 1
+python3 tools/deck_wrap_check.py out/Presentation/${P}_S${n}_SlideDeck.pptx || exit 1

@@ -34,6 +34,20 @@ def txt(s, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP, align=PP_ALIGN.LEFT):
         for (t, size, color, bold, font) in para['runs']:
             r = p.add_run(); r.text = t; f = r.font; f.name = font; f.size = Pt(size); f.color.rgb = color; f.bold = bold
     return tb
+def _word_w(word, size, bold):
+    """Rough rendered width (inches) of one word in Aptos at `size` pt: caps and digits are wider."""
+    em = sum(0.70 if c.isupper() or c.isdigit() else 0.33 if c in "il.,:;'|!()[]/" else 0.56 for c in word)
+    return em * size * (1.06 if bold else 1.0) / 72
+def fit(text, size, width, bold=False, floor=0.72):
+    """Keep long single words (CloudFormation, AdministratorAccess, NEW_AND_OLD_IMAGES) from breaking mid-word.
+    Shrinks the font, down to floor x size, until the longest word fits the box; a word that still can't fit gets
+    zero-width break points at natural joins (camelCase, _, ., :, /), so it wraps at a join, never mid-letter."""
+    words = re.split(r'[\s-]+', text) or ['']
+    s = size
+    while s > size * floor and max(_word_w(w, s, bold) for w in words) > width: s -= 0.5
+    if max(_word_w(w, s, bold) for w in words) > width:
+        text = re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[_.:/])(?=\w)', '\u200b', text)
+    return text, s
 R = lambda t, size, color=CHAR, bold=False, font=SANS: (t, size, color, bold, font)
 def pic(s, path, x, y, w=None, h=None):
     if not os.path.exists(path): return None
@@ -82,10 +96,11 @@ def L_two(s, body, a):
         rect(s, x, 2.1, w, 4.6, fill=PAPER, line=BORDER, lw=0.75); rect(s, x, 2.1, w, 0.07, fill=acc)
         icon_badge(s, ic, x + 0.35, 2.45, 0.85, tint, color)
         txt(s, x + 1.4, 2.45, w - 1.6, 0.3, [{'runs': [R(tag, 11, acc, True, MONO)]}])
-        txt(s, x + 1.4, 2.72, w - 1.6, 0.7, [{'runs': [R(title, 21, CHAR, True)]}])
+        tt, ts = fit(title, 21, w - 1.64, True)
+        txt(s, x + 1.4, 2.72, w - 1.6, 0.7, [{'runs': [R(tt, ts, CHAR, True)]}])
         paras = []
         for k, v in kv(lines):
-            paras.append({'runs': [R(k.upper(), 10.5, acc, True, MONO)], 'after': 3}); paras.append({'runs': [R(v, 19, CHAR)], 'after': 16, 'ls': 1.1})
+            paras.append({'runs': [R(k.upper(), 10.5, acc, True, MONO)], 'after': 3}); vt, vs = fit(v, 19, w - 0.84); paras.append({'runs': [R(vt, vs, CHAR)], 'after': 16, 'ls': 1.1})
         txt(s, x + 0.4, 3.85, w - 0.8, 2.75, paras)
 def L_flow(s, body, a):
     lines = [l.strip() for l in body.strip().split('\n') if l.strip()]
@@ -102,16 +117,18 @@ def L_flow(s, body, a):
         if i < len(ics): icon(s, ics[i], 'teal', x + w / 2 - 0.26, y + 0.16, 0.52)
         else: txt(s, x + w / 2 - d / 2, y, d, d, [{'runs': [R(f'{i+1:02d}', 18, TEAL, True, MONO)]}], anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
         fg = WHITE if last else CHAR; ac = WHITE if last else TEAL
-        txt(s, x + 0.2, y + 1.15, w - 0.4, 2.7, [{'runs': [R(f'STEP {i+1:02d}', 10.5, ac, True, MONO)], 'after': 4}, {'runs': [R(head.strip(), big, fg, True)], 'after': 10}, {'runs': [R(rest.strip(), small, fg)], 'ls': 1.1}])
+        ht, hs = fit(head.strip(), big, w - 0.44, True); bt, bs = fit(rest.strip(), small, w - 0.44)
+        txt(s, x + 0.2, y + 1.15, w - 0.4, 2.7, [{'runs': [R(f'STEP {i+1:02d}', 10.5, ac, True, MONO)], 'after': 4}, {'runs': [R(ht, hs, fg, True)], 'after': 10}, {'runs': [R(bt, bs, fg)], 'ls': 1.1}])
 def L_stat(s, body, a):
     lines = [l.strip() for l in body.strip().split('\n') if l.strip()]
     big = next((l[4:] for l in lines if l.startswith('### ')), ''); b = dict(kv(lines)); ic = field(lines, 'icon') or 'shield-check'
     rect(s, 0.55, 2.1, 12.23, 4.6, fill=PAPER, line=BORDER, lw=0.75); rect(s, 0.55, 2.1, 0.07, 4.6, fill=TEAL)
     icon_badge(s, ic, 1.2, 3.25, 2.2, TEAL_T, 'teal')
-    txt(s, 3.9, 2.55, 8.6, 1.5, [{'runs': [R(big, 60 if len(big) <= 16 else 46 if len(big) <= 26 else 34, BLUE_D, True)]}], anchor=MSO_ANCHOR.BOTTOM)
+    bt, bs = fit(big, 60 if len(big) <= 16 else 46 if len(big) <= 26 else 34, 8.56, True)
+    txt(s, 3.9, 2.55, 8.6, 1.5, [{'runs': [R(bt, bs, BLUE_D, True)]}], anchor=MSO_ANCHOR.BOTTOM)
     grad_rule(s, 3.93, 4.15, 1.2)
     txt(s, 3.9, 4.3, 8.6, 0.6, [{'runs': [R(b.get('Label', '').upper(), 15, TEAL, True, MONO)]}])
-    if 'Context' in b: txt(s, 3.9, 4.85, 8.4, 1.5, [{'runs': [R(b['Context'], 19, CHAR)], 'ls': 1.15}])
+    if 'Context' in b: ct, cs = fit(b['Context'], 19, 8.36); txt(s, 3.9, 4.85, 8.4, 1.5, [{'runs': [R(ct, cs, CHAR)], 'ls': 1.15}])
 def script_notes(path):
     if not path: return {}
     s = open(path, encoding='utf-8').read(); parts = re.split(r'\[SLIDE ([\w.]+)\]', s); out = {}

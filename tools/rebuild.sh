@@ -71,3 +71,4 @@ pages=$(pdfinfo out/Student/${P}_S${n}_StudentHandout.pdf 2>/dev/null | awk '/Pa
 echo "S$n built: $meta · handout $pages pages (style ${HS}) · ${P}_S${n}_Package.zip"
 python3 tools/pdf_check.py out/Student/${P}_S${n}_LabGuide.pdf || exit 1
 python3 tools/pdf_check.py out/Student/${P}_S${n}_StudentHandout.pdf --pages 2 || exit 1
+python3 tools/deck_wrap_check.py out/Presentation/${P}_S${n}_SlideDeck.pptx || exit 1

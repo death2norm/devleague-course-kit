@@ -109,7 +109,7 @@ Callbacks · Exam terms to explain · Practice bank contribution (25 Q: domain/o
 | _build | tools, the session's sources, course.env, sessions.tsv |
 
 ## QA gates (all before sending)
-checks.py 0 FAIL (WARNs looked at) · qa.py PASS on the script and every .md · pdf_check.py clean (no markdown leftovers) and handout ≤ 2 pages · render and look at 6 sample slides · run sheet ends 2:53–2:58 · GIFT one `=` and three `~` per question.
+checks.py 0 FAIL (WARNs looked at) · qa.py PASS on the script and every .md · pdf_check.py clean (no markdown leftovers) and handout ≤ 2 pages · deck_wrap_check.py clean (no word split across two lines) · render and look at 6 sample slides · run sheet ends 2:53–2:58 · GIFT one `=` and three `~` per question.
 
 ## Course pitfalls
 Each course keeps the mistakes its reviewers caught in `docs/pitfalls.md`; read it before writing a script. Add to it after every review. Forbidden stale wording (old pass marks, retired facts) goes into `course_lint.tsv`, so checks.py catches it everywhere.

@@ -25,3 +25,4 @@ cp src/*_S$n* pkg$n/_build/; cp tools/build_week0.sh tools/slides_s${n}_gen.py p
 (cd pkg$n && zip -qr ../${P}_S${n}_Package.zip .)
 echo "S$n: $(pdfinfo out/Student/${P}_S${n}_StudentHandout.pdf | grep Pages)"
 python3 tools/pdf_check.py out/Student/${P}_S${n}_StudentHandout.pdf --pages 2
+python3 tools/deck_wrap_check.py out/Presentation/${P}_S${n}_SlideDeck.pptx
