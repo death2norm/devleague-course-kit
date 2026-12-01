@@ -5,7 +5,8 @@ Exit 1 on any FAIL. rebuild.sh runs it on every student PDF it makes.
 
 Leftovers caught (each one reached a student at least once):
   backticks (`code` printed literally), **bold** or __bold__ markers, # headings, [text](link) markdown links,
-  <!-- comments -->, and table pipes at the start of a line (| a | b |).
+  <!-- comments -->, table pipes at the start of a line (| a | b |), and {{ }} (an unfilled template placeholder, or
+  a literal like CloudFormation's dynamic reference: write that in words, e.g. "resolve:ssm (in double curly braces)").
 Long underscore runs (____) are fill-in blanks and are allowed.
 """
 import re, subprocess, sys

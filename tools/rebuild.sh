@@ -6,6 +6,7 @@
 # HANDOUT_STYLE: A polished, B cheat sheet (default), C study guide (tools/build_handout.py), or plain (build_docx.py, the pre-Nov 12 look).
 # Special sessions (sessions.tsv "builder" column, e.g. build_s18.sh) are handed to their own script.
 # The automatic checks run first; any FAIL stops the build (CHECKS=warn to build anyway and see the list).
+# Optional per session: src/rounds_SNN.gift.txt + roundskey_SNN.md (workshop rounds), src/lab_SNN/ (lab files zip).
 set -e
 n=$1
 cd "${WORKSPACE:-$(cd "$(dirname "$0")/.." && pwd)}"
@@ -50,7 +51,21 @@ for d in Student Instructor; do for f in pkt/$d/${P}_S${n}_*.pkt; do [ -f "$f" ]
 cp src/slides_S$n.md out/Presentation/${P}_S${n}_SlideSource.md
 rm -rf pkg$n ${P}_S${n}_Package.zip; mkdir -p pkg$n/_build
 for d in Instructor Moodle Presentation Student; do mkdir -p pkg$n/$d; cp out/$d/${P}_S${n}_* pkg$n/$d/; done
-cp -r tools pkg$n/_build/; rm -rf pkg$n/_build/tools/__pycache__; cp src/*_S$n* pkg$n/_build/; cp course.env sessions.tsv pkg$n/_build/
+cp -r tools pkg$n/_build/; rm -rf pkg$n/_build/tools/__pycache__; cp -r src/*_S$n* pkg$n/_build/; cp course.env sessions.tsv pkg$n/_build/
+rm -rf pkg$n/_build/lab_S$n/node_modules pkg$n/_build/lab_S$n/package-lock.json
+# Workshop rounds (a review session's timed rounds): GIFT to Moodle/, the key as .docx to Instructor/.
+if [ -f src/rounds_S$n.gift.txt ]; then
+  cp src/rounds_S$n.gift.txt pkg$n/Moodle/${P}_S${n}_WorkshopRounds.gift.txt
+  python3 $B src/roundskey_S$n.md pkg$n/Instructor/${P}_S${n}_WorkshopRoundsKey.docx >/dev/null
+  echo "S$n workshop rounds added to Moodle/ and Instructor/"
+fi
+# Lab files (CLI/code labs keep starter files in src/lab_SNN/): zipped for students, without node_modules.
+if [ -d src/lab_S$n ]; then
+  Z=out/Student/${P}_S${n}_LabFiles.zip; rm -f $Z
+  (cd src && zip -qr ../$Z lab_S$n -x "*/node_modules/*" "*/package-lock.json")
+  cp $Z pkg$n/Student/
+  echo "S$n lab files: $Z ($(unzip -l $Z | tail -1 | awk '{print $2}') files)"
+fi
 (cd pkg$n && zip -qr ../${P}_S${n}_Package.zip .)
 pages=$(pdfinfo out/Student/${P}_S${n}_StudentHandout.pdf 2>/dev/null | awk '/Pages/{print $2}')
 echo "S$n built: $meta · handout $pages pages (style ${HS}) · ${P}_S${n}_Package.zip"
