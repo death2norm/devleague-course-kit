@@ -17,6 +17,7 @@ The course includes your CompTIA exam voucher and a retake. You earn the voucher
 | Times | Monday, Wednesday and Friday, 7:00–10:00 PM Eastern (4:00–7:00 PM Pacific) [to be confirmed for your cohort] |
 | Each night | Lecture in two parts, two 10-minute breaks, a hands-on lab in breakout rooms and a debrief |
 | Calendar | Your week-by-week calendar is posted in Moodle before Week 0 |
+| Opening times | Start Here is open from Week 0. Each week's sessions open in Moodle the Sunday before, at 6:00 PM Eastern |
 
 ## What You Need
 
@@ -131,8 +132,8 @@ If CompTIA has approved testing accommodations for you, such as extra time, you 
 ## Refunds
 
 - **Before the cohort starts:** full refund.
-- **During the first week:** 75% refund.
-- **After the first week:** no refund.
+- **During the first week** (through Saturday night of Week 1): 75% refund.
+- **After the first week** (from Sunday of Week 2): no refund.
 
 The enrollment agreement you sign has the full terms.
 
