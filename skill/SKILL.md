@@ -103,7 +103,7 @@ Callbacks · Exam terms to explain · Practice bank contribution (25 Q: domain/o
 | Folder | Files |
 |---|---|
 | Instructor | InstructorScript, RunSheet, LabDebriefKey, QuizKey (.docx); PacketTracer_BuildSheet and Finished .pkt when used |
-| Presentation | SlideDeck.pptx (notes = script), SlideSource.md |
+| Presentation | SlideDeck.pptx (notes = script), SlideSource.md. Instructor only: never posted in Moodle or given to students |
 | Student | StudentHandout.pdf (≤ 2 pages, built by build_handout.py in the course's HANDOUT_STYLE; B = cheat sheet with the check-yourself line), LabGuide.pdf, LabWorksheet.docx; Starter .pkt when used |
 | Moodle | MoodleChecklist.docx, Quiz.gift.txt |
 | _build | tools, the session's sources, course.env, sessions.tsv |

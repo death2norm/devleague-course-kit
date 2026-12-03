@@ -39,6 +39,7 @@ Every lab night has the same shape: Part 1, Break 1 (10 minutes), Part 2 and the
 **During the lecture:**
 - Teach from the script as written. Every spoken word is there, at 130 words per minute, so the Run Sheet clock holds.
 - Slide cues **[SLIDE n.nn]** in the script match the deck exactly. Advance on the cue.
+- **Slides stay with the instructor.** Students don't get the deck or a PDF of it: it's built for presenting, not for reading. They get each session's handout and the recording. If a student asks for the slides, point them to those.
 - The TA watches private chat and answers technical problems there. Content questions wait for the practice-question pauses, the break or the debrief, unless they block the whole room.
 
 **Lab nights by type:**

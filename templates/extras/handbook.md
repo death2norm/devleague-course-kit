@@ -30,7 +30,7 @@ The course includes your CompTIA exam voucher and a retake. You earn the voucher
 | Tool | What it's for |
 |---|---|
 | **Zoom** | Live sessions and breakout-room labs |
-| **Moodle** | Session slides and handouts, nightly quizzes, lab submissions, recordings and practice exams |
+| **Moodle** | Session handouts, nightly quizzes, lab submissions, recordings and practice exams |
 | **Slack** | Questions between sessions and announcements |
 | **Cisco Packet Tracer** | Switching, routing, wireless, security and troubleshooting labs (Sessions 7, 8, 9, 14, 15 and 16). Free with a Cisco Networking Academy account |
 | **TryHackMe** | Guided labs in other sessions. Your Premium access is included through 30 days after Session 18 |
