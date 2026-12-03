@@ -166,8 +166,8 @@ Then the program team adds them to **Exam D candidates** (the TA asks; the TA's 
 
 ## 12. Vouchers
 
-- **Who qualifies:** 77 of 90 on Practice Exam B, C or D. The score is the only requirement. Attendance, labs and quizzes don't gate it.
-- **How:** mark the student Exam Ready in the program's student records, assign the next CompTIA {{COURSE_NAME}} voucher code, and send the **Voucher Issued** email **within 3 business days** of the qualifying score (after the score-jump call, if one is needed).
+- **Who gets one:** every student. Release it automatically when the student scores 77 of 90 on Practice Exam B, C or D (the score we strongly recommend), or when the student asks for it earlier: send the **Early Voucher Request** reply first (Appendix A), then release it. Attendance, labs and quizzes never gate it. Log every early request, with the student's latest score, so pass rates can be tracked.
+- **How:** mark the student Exam Ready in the program's student records, assign the next CompTIA {{COURSE_NAME}} voucher code, and send the **Voucher Issued** email **within 3 business days** of the qualifying score (after the score-jump call, if one is needed) or of the student's early request.
 - **Voucher stock:** CompTIA vouchers expire on a fixed date, can't be extended or refunded, and the retake only works for the same exam version. Buy close to when they're issued, and issue the oldest first.
 - **Retake:** the voucher includes one retake. CompTIA's current policy: no wait before a second attempt, 14 days before a third.
 - **Didn't pass after the retake:** the student gets 3 more months of access to the recordings and practice exams, plus a reduced-price voucher for another attempt (amount set by the program team). The program team arranges both when the student tells them.
@@ -203,11 +203,23 @@ That's the whole list. Any other duty needs the program team's approval first.
 >
 > Hi [First name],
 >
-> Congratulations: you scored [score] of 90 on Practice Exam [B/C/D], and you've earned your voucher. Your CompTIA {{COURSE_NAME}} voucher code is **[code]**. It expires on **[date]** and includes one retake.
+> Congratulations: you scored [score] of 90 on Practice Exam [B/C/D], the score we recommend before booking. [For an early request: here's the voucher you asked for.] Your CompTIA {{COURSE_NAME}} voucher code is **[code]**. It expires on **[date]** and includes one retake.
 >
 > To book: sign in at login.comptia.org with your name exactly as it appears on your government ID, schedule {{COURSE_NAME}} {{EXAM_CODE}} with Pearson VUE (online or at a test center), and enter the code at checkout. Most students do best testing within two to three weeks. Your Session 18 Exam-Day and Voucher Guide has the details.
 >
 > Keep this code private: anyone who has it can use it. When you've taken the exam, tell us how it went.
+>
+> [Program team name], DevLeague
+
+### Early Voucher Request
+
+> **Subject:** Your voucher request
+>
+> Hi [First name],
+>
+> Thanks for asking. Your voucher is yours, and your code will arrive within 3 business days. Before you book, here's where you stand: your latest practice exam score is [score] of 90 on Practice Exam [A/B/C/D]. We recommend 77 of 90 because students below it are much more likely to need their retake, and the retake is the only one included.
+>
+> If you'd like to get there first, [Practice Exam C/D] is [open until [date] / available after [step]], and your study plan lists the sessions to review. If you'd rather book now, reply "send it" and we'll send the code.
 >
 > [Program team name], DevLeague
 

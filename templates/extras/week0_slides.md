@@ -78,7 +78,7 @@ icons: compass, video, house, refresh-cw
 :::stat-callout
 icon: award
 ### 77 of 90
-- **Label:** On Practice Exam B, C or D earns your voucher
+- **Label:** On Practice Exam B, C or D releases your voucher
 - **Context:** Attendance and labs don't gate it. Your voucher code arrives by email within 3 business days, and it includes a retake.
 :::
 

@@ -18,7 +18,7 @@ You'll also meet your TA tonight. Your TA is in every session as a co-host, help
 
 [SLIDE W0.02]
 
-Here's the hour. First, how the course runs, so you're never guessing what comes next. Second, the exam and the one number that earns your voucher. Third, a quick tour of the tools. Fourth, the important part: a live check of Packet Tracer and TryHackMe, where everyone opens the same test file and we fix any problems together. And last, a ten-minute warm-up on binary numbers, with time for your questions at the end.
+Here's the hour. First, how the course runs, so you're never guessing what comes next. Second, the exam and the one number to aim for before you use your voucher. Third, a quick tour of the tools. Fourth, the important part: a live check of Packet Tracer and TryHackMe, where everyone opens the same test file and we fix any problems together. And last, a ten-minute warm-up on binary numbers, with time for your questions at the end.
 
 If you haven't done the Week 0 Checklist yet, don't worry. We'll do the key parts live. But keep the checklist open, because anything we don't finish tonight is on it.
 
@@ -70,7 +70,7 @@ Practice Exam A is a diagnostic. It opens at home at least 48 hours before Sessi
 
 [SLIDE W0.08]
 
-And here's the one number that matters: 77 out of 90. Score 77 or higher on Practice Exam B, C or D, and you've earned your voucher. That's about 85 percent, but go by the 77, because that's the number Moodle checks. Attendance doesn't decide it, and labs don't decide it. The score does. The program team emails your voucher code within three business days (after a short check call, if one is needed), and the voucher includes a retake, so if the real exam doesn't go your way the first time, your second attempt is already paid for.
+And here's the one number that matters: 77 out of 90. Your voucher is included, and 77 or higher on Practice Exam B, C or D is the score we strongly recommend reaching before you use it. That's about 85 percent, but go by the 77, because that's the number Moodle checks. Reach it and your voucher code is on its way; you can also ask for it earlier, and we'll share your latest score first. Attendance doesn't decide any of this, and labs don't either. The program team emails your voucher code within three business days (after a short check call, if one is needed), and the voucher includes a retake, so if the real exam doesn't go your way the first time, your second attempt is already paid for.
 
 Why 77? Because students who score there on a fresh practice exam they've never seen tend to pass the real one. We want you to walk into the testing center already knowing you're ready.
 
@@ -177,6 +177,6 @@ Before Session 1, five things. Read the Student Handbook once; it answers most q
 
 Let's use the rest of our time for your questions. Anything about the schedule, the tools, the voucher, the exam, anything at all.
 
-*Instructor note: take questions until the hour is up. Common ones: when can I take the real exam (book it as soon as you've earned the voucher, which is Session 18 at the earliest), what if I miss a night (make-up within 7 days), do I need a Cisco background (no), will recordings be available (yes, by the next day). Anything about money, refunds or accounts goes to {{SUPPORT_EMAIL}}.*
+*Instructor note: take questions until the hour is up. Common ones: when can I take the real exam (book it once you've reached 77 of 90, which is Session 18 at the earliest; students can ask for the voucher earlier), what if I miss a night (make-up within 7 days), do I need a Cisco background (no), will recordings be available (yes, by the next day). Anything about money, refunds or accounts goes to {{SUPPORT_EMAIL}}.*
 
 Thanks, everybody. See you in Session 1.

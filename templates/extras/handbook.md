@@ -6,7 +6,7 @@
 
 This course prepares you to pass CompTIA {{COURSE_NAME}} {{EXAM_CODE}} on your first attempt. It's taught live: a 1-hour Week 0 orientation, then 18 three-hour evening sessions over six weeks. Each session explains exam objectives through workplace stories, shows you the trap answer the exam uses, and works practice questions out loud. Labs happen in class, in small breakout groups, in Cisco Packet Tracer and TryHackMe.
 
-The course includes your CompTIA exam voucher and a retake. You earn the voucher by scoring 77 of 90 on a full-length practice exam, as this handbook explains.
+The course includes your CompTIA exam voucher and a retake. Every student gets the voucher. We strongly recommend waiting until you score 77 of 90 on a full-length practice exam before you use it, and this handbook explains how that works.
 
 ## Schedule
 
@@ -59,24 +59,24 @@ Every practice exam has 90 questions in 90 minutes, weighted by domain like the 
 | Exam | When | Purpose |
 |---|---|---|
 | **Practice Exam A** | At home, opening at least 48 hours before Session 17 and closing before Session 18 | A diagnostic. Your score by domain shapes the final review in Session 17. |
-| **Practice Exam B** | Live in Session 18, cameras on, one attempt | The readiness exam. **77 of 90 or higher earns your voucher.** |
+| **Practice Exam B** | Live in Session 18, cameras on, one attempt | The readiness exam. **77 of 90 or higher releases your voucher.** |
 | **Practice Exam C** | At home, within two weeks after your study plan arrives | A second chance at 77 of 90, with new questions |
 | **Practice Exam D** | At home, 2–3 weeks after Exam C closes | A third chance, with new questions, after you retake your two weakest domains' quizzes and talk with your TA |
 
-**77 of 90 (about 85%) is the only requirement for the voucher.** The program team emails your voucher code within 3 business days of a qualifying score (for Exam C or D, after any score-check call).
+**Your voucher is included, and 77 of 90 (about 85%) is the score we strongly recommend reaching first.** Students who test before they're ready are the most likely to fail, and a failed attempt uses up your retake. When you score 77 of 90 or higher, the program team emails your voucher code within 3 business days (for Exam C or D, after any score-check call).
 
 ### If you score below 77 of 90 on Exam B
 
 - Within two business days, you get a personal study plan built from your results by domain.
 - Practice Exam C opens for two weeks. You take it at home: one 90-minute attempt, closed book, after agreeing to an honor statement.
-- 77 of 90 or higher on Exam C earns your voucher.
+- 77 of 90 or higher on Exam C releases your voucher.
 
 ### If you score below 77 of 90 on Exam C
 
 - Retake the nightly quizzes for your two weakest domains until you score 80% or higher on each.
 - Have a 15-minute call with your TA.
 - Practice Exam D then opens for two weeks, with new questions and the same at-home rules.
-- 77 of 90 or higher on Exam D earns your voucher.
+- 77 of 90 or higher on Exam D releases your voucher.
 
 If Exam D doesn't go your way either, you get 3 more months of access to the recordings and practice exams, plus a free seat in the next cohort's Sessions 17 and 18 and that cohort's live Exam B.
 
@@ -91,6 +91,10 @@ Keep working. Your TA will move you to a breakout room and try for 5 minutes to 
 ### Score checks
 
 If your score on an at-home exam is more than 20 percentage points above your previous practice exam, the program team sets up a short, friendly call about how you prepared before releasing the voucher. It's a conversation, not an accusation. The same rule applies to everyone.
+
+### Asking for your voucher early
+
+The voucher is yours, and you can ask for it at any time by emailing support@devleague.com. The program team replies with your latest practice exam score and what usually happens when students test below 77 of 90, then sends your code within 3 business days. If you test before you're ready and don't pass, your retake is still included.
 
 ## Academic Integrity
 
@@ -107,11 +111,13 @@ If CompTIA has approved testing accommodations for you, such as extra time, you 
 ## The Real Exam
 
 - **The exam:** up to 90 questions in 90 minutes, multiple choice and performance-based. The passing score is 720 on a 100–900 scale.
-- **Schedule it soon.** Most students do best testing within two to three weeks of earning the voucher.
+- **Schedule it soon.** Most students do best testing within two to three weeks of reaching 77 of 90.
 - **Vouchers expire.** Each voucher has a fixed expiration date, which is in your voucher email. It can't be extended, so schedule before it expires.
-- **ID:** you need a valid government photo ID that exactly matches the name on your CompTIA account, for online and test-center exams.
+- **ID:** you need a valid government photo ID that exactly matches the name on your CompTIA account, for online and test-center exams. U.S. military IDs can't be used for CompTIA's online exams: if you'll test online, use another government photo ID, or test at a center.
 - **If you don't pass the first time:** your course includes a retake. Under CompTIA's current policy, there's no wait before a second attempt; after that, you wait 14 days before each further attempt.
 - **If you don't pass on the retake either:** you get 3 more months of access to the recordings and practice exams, plus a reduced-price voucher for another attempt.
+- **Scratch work:** online exams have a built-in digital whiteboard and test centers give you a note board. There's no calculator, so practice by hand.
+- **Try the format first:** CompTIA's website has free sample performance-based questions.
 - **When you pass,** tell us. Your certification is valid for three years and renews through continuing education.
 
 ## Getting Help

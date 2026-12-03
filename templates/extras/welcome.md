@@ -4,7 +4,7 @@ You're six weeks from being ready for CompTIA {{COURSE_NAME}}. This course meets
 
 ### Start here, in this order
 
-1. **Read the Student Handbook** below. It explains the schedule, how each night runs and how you earn your voucher (77 of 90 on Practice Exam B, C or D).
+1. **Read the Student Handbook** below. It explains the schedule, how each night runs and how the voucher works (77 of 90 on Practice Exam B, C or D).
 2. **Work through the Week 0 Checklist.** It sets up Moodle, Slack, Zoom, Packet Tracer and TryHackMe, and ends with a short warm-up quiz.
 3. **Use the two Quick Starts** for the step-by-step screens: Packet Tracer and TryHackMe.
 4. **Come to the Week 0 orientation** (1 hour) with Packet Tracer open.
