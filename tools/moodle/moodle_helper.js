@@ -17,6 +17,7 @@
      ML.addRandom(quizCmid, catId, n, page)                        add n random questions from one category (no subcategories)
      ML.slots(quizCmid)                                            slot list with question/category names, in order
      ML.importGlossary(cmid, file)                                 glossary "Import entries" (XML), into this glossary
+     ML.styleIntro(cmid)                                           inline styles on a description (survives the chat widget's CSS reset)
    `set` is {fieldname: value} using the form's own field names (open the form and read the names once with ML.fields(url)).
    `files` is {draftFieldName: [File, ...]} for file pickers (e.g. {files: [pdf]} on a File resource, {introattachments: [...]}).
    Driven by the course's moodle.json (tools/moodle/moodle_plan.py prints each step's call). */
@@ -144,6 +145,32 @@
     fd.set('submitbutton2', 'Save and return to course');
     const r = await postForm(form, fd);
     return r.errors.length ? {error: r.errors} : {ok: cmid};
+  };
+  // Formatted text survives the KSD chat widget (it loads Tailwind's base reset on every page, which strips heading sizes,
+  // list bullets and paragraph spacing; seen Dec 3, 2026): give each element inline styles. Same map as lab_html.py STYLES.
+  ML.STYLES = {
+    h1: 'font-size:1.6rem;font-weight:700;margin:1.2rem 0 0.6rem', h2: 'font-size:1.35rem;font-weight:700;margin:1.1rem 0 0.5rem',
+    h3: 'font-size:1.15rem;font-weight:700;margin:1rem 0 0.4rem', h4: 'font-size:1rem;font-weight:700;margin:0.8rem 0 0.3rem',
+    p: 'margin:0 0 0.75rem', ul: 'list-style-type:disc;padding-left:1.75rem;margin:0 0 0.75rem',
+    ol: 'list-style-type:decimal;padding-left:1.75rem;margin:0 0 0.75rem', li: 'margin:0 0 0.25rem',
+    blockquote: 'margin:0 0 0.75rem;padding:0.5rem 1rem;border-left:4px solid #ced4da;background-color:#f8f9fa',
+    table: 'border-collapse:collapse;margin:0 0 0.75rem', th: 'border:1px solid #dee2e6;padding:0.35rem 0.6rem;font-weight:700',
+    td: 'border:1px solid #dee2e6;padding:0.35rem 0.6rem', pre: 'background-color:#f5f5f5;padding:0.6rem;margin:0 0 0.75rem;white-space:pre-wrap',
+  };
+  ML.inlineStyle = (html) => {
+    const box = document.createElement('div'); box.innerHTML = html;
+    for (const [tag, css] of Object.entries(ML.STYLES)) box.querySelectorAll(tag).forEach(e => e.setAttribute('style', css));
+    box.querySelectorAll('li > p').forEach(e => e.setAttribute('style', 'margin:0'));  // loose lists stay tight
+    return box.innerHTML;
+  };
+  // Re-save an activity's description with inline styles (labs: introeditor[text]); attachments and other settings unchanged.
+  ML.styleIntro = async (cmid) => {
+    const form = (await ML.get(`${W}/course/modedit.php?update=${cmid}&return=0`)).querySelector('form.mform');
+    const ta = form.querySelector('[name="introeditor[text]"]');
+    if (!ta) return {cmid, error: 'no introeditor'};
+    const html = ML.inlineStyle(ta.value);
+    if (html === ta.value) return {cmid, unchanged: true};
+    return ML.update(cmid, {'introeditor[text]': html});
   };
   // Copy every setting from a model activity of the same type, except the ones in `keep` (and anything instance-specific).
   ML.copySettings = async (modelCmid, targetCmid, keep = []) => {
