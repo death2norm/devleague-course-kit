@@ -1,6 +1,6 @@
 # DevLeague Course Playbook: Every Step, Start to Finish
 
-*Version 3.2, December 3, 2026 (3.2: slides are for presenting only and never go to students; 3.1 adds the rest of the Security+ course-level set to Phase 5b: Trap Atlas, Domain Cheat Sheets, After the Exam, Instructor and TA Guide, Coverage Matrix, with a completeness check in the extras build; v3 added the course-level extras phase, the Moodle tools and settings file, the access and approvals list, the per-cohort runbook, the handout style setting and the PDF check; v2 added the shared kit, automatic checks, saved build settings and the short handoff). Written from what Security+ (Moodle course 43) and Network+ (N10-009) actually went through. Use it for every new course. Session-level build rules (script, deck, quiz, lab, QA) are in the build standard, `devleague-course-kit/skill/SKILL.md` (saved as the devleague-course-builder skill); this playbook covers the whole course around them.*
+*Version 3.3, December 3, 2026 (3.3: per-cohort theme-style step and script revision after the first live cohort; 3.2: slides are for presenting only and never go to students; 3.1 adds the rest of the Security+ course-level set to Phase 5b: Trap Atlas, Domain Cheat Sheets, After the Exam, Instructor and TA Guide, Coverage Matrix, with a completeness check in the extras build; v3 added the course-level extras phase, the Moodle tools and settings file, the access and approvals list, the per-cohort runbook, the handout style setting and the PDF check; v2 added the shared kit, automatic checks, saved build settings and the short handoff). Written from what Security+ (Moodle course 43) and Network+ (N10-009) actually went through. Use it for every new course. Session-level build rules (script, deck, quiz, lab, QA) are in the build standard, `devleague-course-kit/skill/SKILL.md` (saved as the devleague-course-builder skill); this playbook covers the whole course around them.*
 
 ## How the work is run
 
@@ -140,6 +140,7 @@ The site is learn.devleague.com (Moodle 4.5, Moove theme). There is no server ac
 
 **Moodle course copy:**
 - [ ] Copy the master without user data (Copy course, or Backup and Restore). Name `<Course> Cohort N`, **start date = the Monday of Week 1** (so the weekly openings land on the right Sundays), end date set, still hidden. Check one section's "Available from" date after the copy. In daylight saving time (March–November) the openings show as 7:00 PM Eastern instead of 6:00; move them only if it matters.
+- [ ] Theme styles: add the copy's course id to the `$tp-courses` line (week headings and session cards) and its four practice exams' ids (cmids) to the `$tp-exams` list (exam-style screen) in Site administration > Appearance > Moove > Advanced > Raw SCSS (Josh's OK, site setting). Sources: `claude/moodle_restyle/`.
 - [ ] Welcome page: Week 0 date, session days and times, Zoom link, calendar link.
 - [ ] Manual enrolment: decide on the welcome email (it goes "from the course contact"); enrol students and the TA (non-editing teacher), instructor as teacher.
 - [ ] Groups: breakout groups of 4–5; Exam C and Exam D candidates stay empty.
@@ -155,6 +156,7 @@ The site is learn.devleague.com (Moodle 4.5, Moove theme). There is no server ac
 - [ ] Course survey link in Session 18.
 
 **After the cohort:** export grades; note every problem in the course's history file and fix the master, then the kit if it applies to every course.
+- [ ] **After the course's first live cohort only:** revise each instructor script from that session's recording transcript and the instructor's feedback (what ran long or short, questions students asked, stories that didn't land, slides that needed more or less); update the key-point outline box at the top of each block to match; rebuild the packages; note the changes in the course's history file.
 
 ## Phase 8: Hand-over
 
