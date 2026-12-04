@@ -30,6 +30,7 @@ EOF
 fi
 python3 tools/checks.py $n || { [ "$CHECKS" = warn ] && echo "S$n: checks failed, building anyway (CHECKS=warn)"; } || exit 1
 [ -f tools/rs_S$n.env ] && . tools/rs_S$n.env
+python3 tools/make_assets.py icons $(grep -hoE "^\s*icons?:.*" src/slides_S$n.md | sed -E "s/^\s*icons?:\s*//" | tr "," " ") >/dev/null
 python3 tools/build_pptx.py src/slides_S$n.md out/Presentation/${P}_S${n}_SlideDeck.pptx --script src/script_S$n.md --session $n --instructor "$INSTRUCTOR"
 python3 tools/gift.py src/quiz_S$n.json out/Moodle/${P}_S${n}_Quiz.gift.txt src/quiz_key_S$n.md --session $n >/dev/null
 python3 tools/run_sheet.py src/script_S$n.md src/runsheet_S$n.md --lab $lab --debrief $deb --session $n >/dev/null

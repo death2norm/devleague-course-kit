@@ -1,5 +1,5 @@
 """DevLeague deck builder v2: python3 build_pptx.py slides.md out.pptx [--script script.md] [--course "NETWORK+ N10-009" (default: $DECK_LABEL)] [--session 01] [--instructor "Peter Dunn"]"""
-import re, os, argparse
+import re, os, sys, argparse
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
@@ -52,7 +52,10 @@ R = lambda t, size, color=CHAR, bold=False, font=SANS: (t, size, color, bold, fo
 def pic(s, path, x, y, w=None, h=None):
     if not os.path.exists(path): return None
     return s.shapes.add_picture(path, Inches(x), Inches(y), Inches(w) if w else None, Inches(h) if h else None)
-def icon(s, name, color, x, y, size): return pic(s, os.path.join(A, 'icons', f'{name}_{color}.png'), x, y, size, size)
+def icon(s, name, color, x, y, size):
+    path = os.path.join(A, 'icons', f'{name}_{color}.png')
+    if not os.path.exists(path): print(f'build_pptx: icon {name} ({color}) missing; run tools/make_assets.py icons {name}', file=sys.stderr)
+    return pic(s, path, x, y, size, size)
 def icon_badge(s, name, x, y, d, tint, color):
     rect(s, x, y, d, d, fill=tint, shape=MSO_SHAPE.OVAL); icon(s, name, color, x + d * 0.22, y + d * 0.22, d * 0.56)
 def kv(lines): return [(m.group(1), m.group(2)) for m in (re.match(r'- \*\*(.+?):\*\*\s*(.*)', l) for l in lines) if m]

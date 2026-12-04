@@ -32,6 +32,12 @@ def texture():
 def icons(names):
     from playwright.sync_api import sync_playwright
     src = os.path.join(A, 'lucide', 'icons')
+    # skip icons already made, and report (don't crash on) names the Lucide set doesn't have
+    for n in [n for n in names if not os.path.exists(os.path.join(src, n + '.svg'))]:
+        print(f'make_assets: no Lucide icon named "{n}"; that slide shows no icon', file=sys.stderr)
+    names = [n for n in dict.fromkeys(names) if os.path.exists(os.path.join(src, n + '.svg'))
+             and not all(os.path.exists(os.path.join(A, 'icons', f'{n}_{c}.png')) for c in COLORS)]
+    if not names: return
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 300, 'height': 300})
         for n in names:

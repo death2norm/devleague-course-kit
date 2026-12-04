@@ -33,6 +33,7 @@ for q in $X/quickstart_*.md; do n=$(basename $q .md | sed 's/quickstart_//'); cp
 for f in pkt/Student/${P}_W0_*.pkt; do [ -f "$f" ] && cp "$f" $O/Student/; done
 # 2. Week 0 orientation
 python3 tools/qa.py $X/week0_script.md | tail -1 || true
+python3 tools/make_assets.py icons $(grep -hoE "^\s*icons?:.*" $X/week0_slides.md | sed -E "s/^\s*icons?:\s*//" | tr "," " ") >/dev/null
 python3 tools/build_pptx.py $X/week0_slides.md $O/Presentation/${P}_Week0_Orientation.pptx --script $X/week0_script.md --session 00 --label "WEEK 0 ORIENTATION" --instructor "$INSTRUCTOR"
 { printf "# DevLeague $COURSE_NAME · Week 0 Orientation · Instructor Script\n\n*About 60 minutes · live on Zoom before Session 1*\n\n---\n\n"; cat $X/week0_script.md; } > $T/w0.md
 python3 $B $T/w0.md $O/Instructor/${P}_Week0_InstructorScript.docx
