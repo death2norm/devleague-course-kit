@@ -47,9 +47,14 @@ def boxes_for(q):
 REUSE = ' Some choices are used more than once.'
 
 
+def with_reuse(intro, reuse):
+    """Add the reuse sentence only when the intro doesn't already say it."""
+    return intro + (REUSE if reuse and 'more than once' not in intro.lower() else '')
+
+
 def moodle_text(q, index, reuse=False):
     sub = lambda s: GAP.sub(lambda m: f"[[{index[(int(m.group(1)), m.group(2))]}]]", html.escape(s, quote=False).replace('&lt;', '<').replace('&gt;', '>'))
-    h = f"<p>{html.escape(q['intro'] + (REUSE if reuse else ''))}</p>"
+    h = f"<p>{html.escape(with_reuse(q['intro'], reuse))}</p>"
     if q.get('rows'):
         h += '<table border="1" cellpadding="4"><tr>' + ''.join(f'<th>{html.escape(c)}</th>' for c in q['header']) + '</tr>'
         h += ''.join('<tr>' + ''.join(f'<td>{sub(c)}</td>' for c in r) + '</tr>' for r in q['rows']) + '</table>'
@@ -79,7 +84,7 @@ for n, q in enumerate(ITEMS, 1):
              + ''.join(f'    <dragbox><text>{html.escape(t)}</text><group>{g}</group>{"<infinite/>" if uses[(g, t)] > 1 else ""}</dragbox>\n' for t, g in boxes)
              + f'    <tags><tag><text>{q["obj"]}</text></tag><tag><text>PBQ</text></tag></tags>\n  </question>\n')
     # printable
-    S += ['---' if n > 1 else '', f'## PBQ {n}: {q["title"]}', '', f'*{q.get("minutes", 6)} minutes · {EXAM.replace("CompTIA ", "")} objective {q["obj"]}*', '', q['intro'] + (REUSE if reuse else ''), '']
+    S += ['---' if n > 1 else '', f'## PBQ {n}: {q["title"]}', '', f'*{q.get("minutes", 6)} minutes · {EXAM.replace("CompTIA ", "")} objective {q["obj"]}*', '', with_reuse(q['intro'], reuse), '']
     groups = collections.OrderedDict()
     for t, g in boxes: groups.setdefault(g, []).append(t)
     if q.get('rows'):
