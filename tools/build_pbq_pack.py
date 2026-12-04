@@ -72,6 +72,7 @@ K = [f'# PBQ Practice Pack: {NAME} · Answer Key', '', '*Instructor and TA copy.
 rnd = random.Random(11)
 for n, q in enumerate(ITEMS, 1):
     boxes, index, uses = boxes_for(q)
+    # when any tile is reused, every tile stays in the tray (unlimited), so a tile vanishing after one drop can't hint it is used once
     reuse = any(v > 1 for v in uses.values())
     X.append(f'  <question type="ddwtos">\n    <name><text>PBQ {n:02d} {html.escape(q["title"])}</text></name>\n'
              f'    <questiontext format="html"><text>{cdata(moodle_text(q, index, reuse))}</text></questiontext>\n'
@@ -81,7 +82,7 @@ for n, q in enumerate(ITEMS, 1):
              '    <correctfeedback format="html"><text>Your answer is correct.</text></correctfeedback>\n'
              '    <partiallycorrectfeedback format="html"><text>Your answer is partially correct.</text></partiallycorrectfeedback>\n'
              '    <incorrectfeedback format="html"><text>Your answer is incorrect.</text></incorrectfeedback>\n    <shownumcorrect/>\n'
-             + ''.join(f'    <dragbox><text>{html.escape(t)}</text><group>{g}</group>{"<infinite/>" if uses[(g, t)] > 1 else ""}</dragbox>\n' for t, g in boxes)
+             + ''.join(f'    <dragbox><text>{html.escape(t)}</text><group>{g}</group>{"<infinite/>" if reuse else ""}</dragbox>\n' for t, g in boxes)
              + f'    <tags><tag><text>{q["obj"]}</text></tag><tag><text>PBQ</text></tag></tags>\n  </question>\n')
     # printable
     S += ['---' if n > 1 else '', f'## PBQ {n}: {q["title"]}', '', f'*{q.get("minutes", 6)} minutes · {EXAM.replace("CompTIA ", "")} objective {q["obj"]}*', '', with_reuse(q['intro'], reuse), '']
